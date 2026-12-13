@@ -1,0 +1,1 @@
+{"name":"cartweft","version":"0.7.1","private":true,"license":"MIT","type":"module","engines":{"node":">=22.18"},"scripts":{"start":"node server.js","test":"node --test"}}

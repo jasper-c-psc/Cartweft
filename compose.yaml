@@ -1,0 +1,20 @@
+services:
+  epress:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:3100:3100"
+    volumes:
+      - stores:/data
+    environment:
+      CHECKOUT_RATE: ${CHECKOUT_RATE:-8}
+      MAX_PER_SKU: ${MAX_PER_SKU:-999}
+      TRUSTED_PROXY_IP: ${TRUSTED_PROXY_IP:-}
+      TURNSTILE_SITE_KEY: ${TURNSTILE_SITE_KEY:-}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      MODE: ${MODE:-self}
+      SECURE: ${SECURE:-0}
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-}
+      PAYMENT_ACCOUNTS: ${PAYMENT_ACCOUNTS:-}
+volumes:
+  stores:
